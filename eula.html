@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160c30">
+  <title>Perjanjian Lisensi & Privasi · Exergame Web</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dok { max-width: 760px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 18px 60px; }
+    .dok h1 { color: var(--kuning); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.15; margin: 10px 0 4px; }
+    .dok h2 { color: var(--toska); font-size: 1.2rem; margin: 28px 0 6px; }
+    .dok p, .dok li { color: #f0e8ff; }
+    .dok li { margin: 6px 0; }
+    .ringkas { background: #ffffff10; border: 2px solid var(--toska); border-radius: 18px; padding: 14px 18px; margin: 18px 0; }
+    .ringkas ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .bahasa { display: flex; gap: 8px; margin: 14px 0; position: sticky; top: 0; padding: 8px 0; background: var(--ungu-tua); z-index: 2; }
+    .bahasa .btn { width: auto; }
+    .meta { color: var(--teks-redup); font-size: .9rem; }
+    .catatan-hukum { border-left: 4px solid var(--kuning); padding: 8px 14px; background: #ffc4280f; border-radius: 8px; font-size: .92rem; }
+  </style>
+</head>
+<body>
+<main class="dok">
+  <a href="index.html" class="btn sekunder kecil">← Beranda</a>
+  <div class="bahasa" role="tablist">
+    <button class="btn kecil" id="tabId" role="tab" aria-selected="true">🇮🇩 Bahasa Indonesia</button>
+    <button class="btn sekunder kecil" id="tabEn" role="tab" aria-selected="false">🇬🇧 English</button>
+  </div>
+
+  <!-- ============================================================ INDONESIA -->
+  <article id="id" lang="id">
+    <h1>Perjanjian Lisensi Pengguna Akhir &amp; Pemberitahuan Privasi</h1>
+    <p class="meta">Versi 1.0 · berlaku sejak 30 November 2026</p>
+
+    <div class="ringkas">
+      <b>Ringkasan singkat</b>
+      <ul>
+        <li>📷 Gambar kamera <b>diproses di perangkatmu</b> dan <b>tidak diunggah</b> ke server kami.</li>
+        <li>🚫 Kami <b>tidak merekam, menyimpan, atau membagikan</b> video, foto, maupun titik tubuhmu.</li>
+        <li>💾 Hanya skor, rekor, dan pilihan opsi yang disimpan, <b>di browser perangkat ini saja</b>.</li>
+        <li>📊 Pustaka MediaPipe (Google) dapat mengirim statistik pemakaian teknis anonim, <b>bukan gambar</b>.</li>
+        <li>🏃 Bermain berarti bergerak: pastikan ruangan aman dan berhenti kalau merasa tidak nyaman.</li>
+      </ul>
+    </div>
+
+    <h2>1. Pihak dan ruang lingkup</h2>
+    <p>Perjanjian ini berlaku antara kamu ("Pengguna") dan pengembang aplikasi web <b>Exergame Web</b>
+      (Joged Ceria, Tangkap Bakpia, Pompa Balon) ("Kami"). Dengan menekan <b>Setuju</b> atau memakai Aplikasi,
+      kamu menyatakan telah membaca dan menyetujui perjanjian ini. Kalau tidak setuju, jangan gunakan Aplikasi.</p>
+
+    <h2>2. Lisensi penggunaan</h2>
+    <ul>
+      <li>Kami memberi kamu lisensi terbatas, tidak eksklusif, tidak dapat dialihkan, dan gratis untuk memakai Aplikasi
+        untuk keperluan pribadi, pendidikan, dan kegiatan komunitas.</li>
+      <li>Kode sumber disediakan sebagai materi belajar. Komponen pihak ketiga tetap mengikuti lisensinya masing-masing,
+        termasuk MediaPipe Tasks Vision (Apache License 2.0).</li>
+      <li>Kamu tidak boleh memakai Aplikasi untuk tujuan melanggar hukum, mengawasi orang lain tanpa izin,
+        atau mengklaim Aplikasi sebagai karyamu sendiri tanpa menyebut sumbernya.</li>
+    </ul>
+
+    <h2>3. Data apa yang diproses</h2>
+    <p>Mengacu pada <b>Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)</b>:</p>
+    <ul>
+      <li><b>Gambar kamera atau file video</b> yang kamu pilih. Gambar wajah dan tubuh bisa termasuk data pribadi.
+        Gambar ini diproses <b>sementara di memori browser</b>, frame demi frame, untuk mendeteksi 33 titik tubuh,
+        lalu langsung dibuang. Tidak ada gambar yang dikirim ke server Kami atau disimpan ke penyimpanan.</li>
+      <li><b>Titik tubuh (pose landmark)</b>: koordinat sendi seperti bahu, siku, dan lutut. Dipakai hanya untuk
+        menghitung skor dan repetisi saat itu juga, tidak disimpan dan tidak dikirim.</li>
+      <li><b>Data permainan</b>: skor, rekor, bintang, level yang terbuka, total waktu bermain, pilihan opsi,
+        dan tanda bahwa kamu sudah menyetujui perjanjian ini. Disimpan di <code>localStorage</code> browser
+        <b>perangkat ini saja</b>.</li>
+      <li>Kami <b>tidak</b> mengumpulkan nama, email, nomor telepon, lokasi, data biometrik untuk identifikasi,
+        maupun data kesehatan. Aplikasi tidak memakai akun, iklan, atau pelacak pihak ketiga.</li>
+    </ul>
+
+    <h2>4. Dasar dan tujuan pemrosesan</h2>
+    <p>Dasar pemrosesannya adalah <b>persetujuan</b> kamu (UU PDP Pasal 20 ayat (2) huruf a), yang kamu berikan
+      dengan menekan <b>Setuju</b> dan dengan mengizinkan akses kamera di browser. Tujuannya hanya satu: agar game
+      bisa membaca gerakanmu dan memberi skor.</p>
+
+    <h2>5. Pihak ketiga</h2>
+    <ul>
+      <li><b>Google MediaPipe</b>: pustaka deteksi pose yang berjalan di perangkatmu. Menurut dokumentasi Google,
+        data masukan (gambar/video) tidak dikirim ke server Google, tetapi pustaka dapat mengirim statistik kinerja dan
+        pemakaian API ke Google. Lihat <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Kebijakan Privasi Google</a>.</li>
+      <li><b>Penyedia hosting</b> (misalnya Netlify atau Vercel) dapat mencatat data teknis standar saat halaman
+        diunduh, seperti alamat IP dan jenis browser, sesuai kebijakan mereka masing-masing.</li>
+    </ul>
+
+    <h2>6. Hak kamu sebagai subjek data</h2>
+    <p>Sesuai UU PDP (antara lain Pasal 5 sampai 13), kamu berhak memperoleh informasi, mengakses, memperbaiki,
+      menghapus data, dan menarik persetujuan. Karena data hanya ada di perangkatmu, kamu bisa melakukannya sendiri:</p>
+    <ul>
+      <li><b>Mematikan kamera</b> kapan saja: tutup halaman, atau cabut izin kamera di pengaturan situs browser.</li>
+      <li><b>Menghapus data permainan</b>: Joged Ceria → Opsi → Reset simpanan, atau hapus data situs di browser.</li>
+      <li><b>Menarik persetujuan</b>: tekan tombol di bagian bawah halaman ini. Kamu akan ditanya lagi sebelum main.</li>
+    </ul>
+
+    <h2>7. Anak-anak</h2>
+    <p>Pengguna di bawah 18 tahun harus bermain dengan <b>persetujuan dan pendampingan orang tua atau wali</b>
+      (sejalan dengan UU PDP Pasal 25 tentang data pribadi anak).</p>
+
+    <h2>8. Kesehatan dan keselamatan</h2>
+    <ul>
+      <li>Aplikasi ini untuk hiburan dan aktivitas ringan, <b>bukan alat medis</b> atau program latihan profesional.
+        Hitungan repetisi dan perkiraan jarak gerak bersifat perkiraan.</li>
+      <li>Pastikan area bermain lapang, lantai tidak licin, dan jauh dari benda yang mudah pecah atau orang lain.</li>
+      <li>Hentikan permainan bila merasa pusing, sesak, nyeri, atau tidak nyaman. Konsultasikan dengan tenaga
+        kesehatan bila kamu punya kondisi medis tertentu.</li>
+      <li>Kamu bertanggung jawab atas keselamatanmu sendiri selama bermain.</li>
+    </ul>
+
+    <h2>9. Tanpa jaminan dan batasan tanggung jawab</h2>
+    <p>Aplikasi disediakan "<b>sebagaimana adanya</b>" tanpa jaminan apa pun. Sejauh diizinkan hukum, Kami tidak
+      bertanggung jawab atas cedera, kerusakan barang, atau kerugian lain yang timbul dari pemakaian Aplikasi.</p>
+
+    <h2>10. Perubahan dan hukum yang berlaku</h2>
+    <p>Kami dapat memperbarui perjanjian ini. Bila ada perubahan penting, nomor versi akan berubah dan kamu akan
+      diminta menyetujui lagi. Perjanjian ini tunduk pada hukum Republik Indonesia.</p>
+
+    <h2>11. Kontak</h2>
+    <p>Pertanyaan tentang privasi dapat disampaikan kepada pengembang melalui kontak yang tercantum di halaman
+      acara atau repositori tempat Aplikasi ini dibagikan.</p>
+  </article>
+
+  <!-- ============================================================ ENGLISH -->
+  <article id="en" lang="en" hidden>
+    <h1>End-User License Agreement &amp; Privacy Notice</h1>
+    <p class="meta">Version 1.0 · effective 30 November 2026</p>
+
+    <div class="ringkas">
+      <b>In short</b>
+      <ul>
+        <li>📷 Camera images are <b>processed on your device</b> and are <b>never uploaded</b> to our servers.</li>
+        <li>🚫 We <b>do not record, store, or share</b> your video, photos, or body landmarks.</li>
+        <li>💾 Only scores, records, and settings are saved, <b>in this device's browser only</b>.</li>
+        <li>📊 The MediaPipe library (Google) may send anonymous technical usage metrics, <b>not images</b>.</li>
+        <li>🏃 Playing means moving: keep your space safe and stop if you feel unwell.</li>
+      </ul>
+    </div>
+
+    <h2>1. Parties and scope</h2>
+    <p>This agreement is between you ("User") and the developer of the <b>Exergame Web</b> app (Joged Ceria,
+      Tangkap Bakpia, Pompa Balon) ("We"). By tapping <b>Agree</b> or using the App, you confirm you have read and
+      accept this agreement. If you do not agree, do not use the App.</p>
+
+    <h2>2. License</h2>
+    <ul>
+      <li>We grant you a limited, non-exclusive, non-transferable, free license to use the App for personal,
+        educational, and community purposes.</li>
+      <li>Source code is provided as learning material. Third-party components remain under their own licenses,
+        including MediaPipe Tasks Vision (Apache License 2.0).</li>
+      <li>You may not use the App unlawfully, to monitor others without consent, or present it as your own work
+        without attribution.</li>
+    </ul>
+
+    <h2>3. What data is processed</h2>
+    <p>With reference to <b>Indonesian Law No. 27 of 2022 on Personal Data Protection (UU PDP)</b>:</p>
+    <ul>
+      <li><b>Camera images or a video file</b> you choose. Images of your face and body may be personal data.
+        They are processed <b>temporarily in browser memory</b>, frame by frame, to detect 33 body points, then
+        discarded. No image is sent to our servers or written to storage.</li>
+      <li><b>Body landmarks</b>: joint coordinates such as shoulders, elbows, and knees. Used only to compute scores
+        and repetitions in real time; not stored or transmitted.</li>
+      <li><b>Game data</b>: scores, records, stars, unlocked levels, total play time, settings, and a flag that you
+        accepted this agreement. Stored in the browser's <code>localStorage</code> <b>on this device only</b>.</li>
+      <li>We do <b>not</b> collect names, email addresses, phone numbers, location, biometric data for identification,
+        or health data. The App has no accounts, ads, or third-party trackers.</li>
+    </ul>
+
+    <h2>4. Legal basis and purpose</h2>
+    <p>Processing is based on your <b>consent</b> (UU PDP Article 20(2)(a)), given by tapping <b>Agree</b> and by
+      allowing camera access in your browser. The sole purpose is to let the game read your movement and score it.</p>
+
+    <h2>5. Third parties</h2>
+    <ul>
+      <li><b>Google MediaPipe</b>: an on-device pose detection library. According to Google, input data (images/video)
+        is not sent to Google servers, but the library may send API performance and usage metrics to Google. See the
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+      <li><b>Hosting providers</b> (e.g. Netlify or Vercel) may log standard technical data when pages are
+        downloaded, such as IP address and browser type, under their own policies.</li>
+    </ul>
+
+    <h2>6. Your rights</h2>
+    <p>Under UU PDP (including Articles 5 to 13) you may obtain information, access, correct, and delete your data,
+      and withdraw consent. Because data stays on your device, you can do this yourself:</p>
+    <ul>
+      <li><b>Turn the camera off</b> at any time: close the page or revoke camera permission in your browser's site settings.</li>
+      <li><b>Delete game data</b>: Joged Ceria → Options → Reset save, or clear site data in your browser.</li>
+      <li><b>Withdraw consent</b>: use the button at the bottom of this page. You will be asked again before playing.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>Users under 18 must play <b>with the consent and supervision of a parent or guardian</b>
+      (in line with UU PDP Article 25 on children's personal data).</p>
+
+    <h2>8. Health and safety</h2>
+    <ul>
+      <li>The App is for entertainment and light activity, <b>not a medical device</b> or professional training
+        program. Repetition counts and movement distances are estimates.</li>
+      <li>Make sure the play area is clear, the floor is not slippery, and you are away from fragile objects and other people.</li>
+      <li>Stop playing if you feel dizzy, short of breath, pain, or discomfort. Consult a health professional if you
+        have a medical condition.</li>
+      <li>You are responsible for your own safety while playing.</li>
+    </ul>
+
+    <h2>9. No warranty and limitation of liability</h2>
+    <p>The App is provided "<b>as is</b>" without warranty of any kind. To the extent permitted by law, we are not
+      liable for injury, property damage, or other loss arising from use of the App.</p>
+
+    <h2>10. Changes and governing law</h2>
+    <p>We may update this agreement. For material changes the version number will change and you will be asked to
+      agree again. This agreement is governed by the laws of the Republic of Indonesia.</p>
+
+    <h2>11. Contact</h2>
+    <p>Privacy questions can be sent to the developer through the contact listed on the event page or repository
+      where this App is shared.</p>
+  </article>
+
+  <section class="kotak-info" style="margin-top:30px">
+    <p id="statusSetuju" style="margin:0 0 12px"></p>
+    <button class="btn pink" id="btnTarik">Tarik persetujuan / Withdraw consent</button>
+  </section>
+  <p class="catatan-hukum">Catatan: dokumen ini adalah templat untuk proyek komunitas dan bukan nasihat hukum.
+    Untuk penggunaan komersial atau skala besar, mintalah tinjauan dari ahli hukum.
+    <br><i>Note: this document is a template for a community project, not legal advice.</i></p>
+</main>
+<script type="module">
+  import { statusSetuju, tarikSetuju } from "./js/ui.js";
+  const tabs = { id: document.getElementById("tabId"), en: document.getElementById("tabEn") };
+  function pilih(b) {
+    for (const k of ["id", "en"]) {
+      document.getElementById(k).hidden = k !== b;
+      tabs[k].className = "btn kecil" + (k === b ? "" : " sekunder");
+      tabs[k].setAttribute("aria-selected", k === b);
+    }
+    document.documentElement.lang = b;
+  }
+  tabs.id.onclick = () => pilih("id");
+  tabs.en.onclick = () => pilih("en");
+  if (new URLSearchParams(location.search).get("lang") === "en") pilih("en");
+  function tampilStatus() {
+    const s = statusSetuju();
+    document.getElementById("statusSetuju").textContent = s
+      ? `✅ Kamu menyetujui versi ${s.versi} pada ${new Date(s.waktu).toLocaleString("id-ID")}.`
+      : "Kamu belum menyetujui perjanjian ini di perangkat ini.";
+    document.getElementById("btnTarik").disabled = !s;
+  }
+  document.getElementById("btnTarik").onclick = () => { tarikSetuju(); tampilStatus(); };
+  tampilStatus();
+</script>
+</body>
+</html>

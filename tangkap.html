@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160c30">
+  <title>Tangkap Bakpia · Exergame Web</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥮</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game">
+<canvas id="kanvas" aria-label="Arena game Tangkap Bakpia"></canvas>
+<div class="hud-tombol">
+  <button class="btn-ikon" id="btnJeda" aria-label="Jeda" hidden>⏸</button>
+  <button class="btn-ikon" id="btnLayar" aria-label="Layar penuh">⛶</button>
+</div>
+
+<section class="panel" id="pMulai">
+  <div class="kartu">
+    <h1>Tangkap Bakpia</h1>
+    <p class="sub">Gerakkan kedua tangan untuk menangkap kue yang jatuh. 60 detik, makin lama makin cepat.</p>
+    <ul class="aturan">
+      <li><span class="ikon-besar">🥮</span><span>Bakpia <b>+1</b></span></li>
+      <li><span class="ikon-besar">🟤</span><span>Salak <b>+3</b> (jatuh lebih cepat)</span></li>
+      <li><span class="ikon-besar">🌶️</span><span>Cabai <b>−5</b> dan combo hilang. Hindari!</span></li>
+    </ul>
+    <div class="tumpuk">
+      <button class="btn" id="btnKamera">📷 Main dengan kamera</button>
+      <button class="btn sekunder" id="btnSentuh">👆 Main tanpa kamera (sentuh/mouse)</button>
+      <div class="baris">
+        <button class="btn toska" id="btnTutorial">📖 Tutorial</button>
+        <a class="btn sekunder" href="index.html">← Beranda</a>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="catatan" style="text-align:center">Dengan bermain, kamu menyetujui <a href="eula.html" target="_blank" rel="noopener">Perjanjian Lisensi &amp; Privasi</a>. Kamera diproses di perangkatmu, tidak diunggah.</p>
+    <details class="lanjutan">
+      <summary>Opsi lanjutan</summary>
+      <div class="tumpuk">
+        <label class="toggle">Suara <input type="checkbox" id="optSuara" checked></label>
+        <label class="btn sekunder">🎞️ Pakai file video sebagai pemain
+          <input type="file" accept="video/*" id="fileVideo" hidden></label>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="panel" id="pJeda" hidden>
+  <div class="kartu tumpuk">
+    <h2 style="text-align:center;font-size:2rem;color:var(--kuning)">Jeda</h2>
+    <button class="btn" id="btnLanjut">▶ Lanjut</button>
+    <button class="btn toska" id="btnUlangiJ">↺ Ulangi dari awal</button>
+    <button class="btn sekunder" id="btnTutorialJ">📖 Tutorial</button>
+    <button class="btn pink" id="btnKeluarJ">Keluar ke menu</button>
+  </div>
+</section>
+
+<section class="panel" id="pHasil" hidden>
+  <div class="kartu">
+    <h2 style="text-align:center">Waktu habis!</h2>
+    <p class="skor-besar" id="hSkor">0</p>
+    <div class="statistik">
+      <div><b id="hTangkap">0</b>tangkapan</div>
+      <div><b id="hCombo">0</b>combo terbaik</div>
+      <div><b id="hJarak">0 m</b>tangan bergerak</div>
+      <div><b id="hRekor">0</b>rekor kamu</div>
+    </div>
+    <div class="tumpuk">
+      <button class="btn" id="btnLagi">↺ Main lagi</button>
+      <div class="baris">
+        <button class="btn sekunder" id="btnSimpan">💾 Simpan gambar</button>
+        <button class="btn pink" id="btnKeluarH">Menu</button>
+      </div>
+    </div>
+    <p class="catatan" style="text-align:center">Atau angkat kedua tangan di atas kepala selama 1 detik untuk main lagi.</p>
+  </div>
+</section>
+
+<script type="module" src="js/tangkap.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160c30">
+  <title>Pompa Balon · Exergame Web</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game">
+<canvas id="kanvas" aria-label="Arena game Pompa Balon"></canvas>
+<div class="hud-tombol">
+  <button class="btn-ikon" id="btnJeda" aria-label="Jeda" hidden>⏸</button>
+  <button class="btn-ikon" id="btnLayar" aria-label="Layar penuh">⛶</button>
+</div>
+
+<section class="panel" id="pMulai">
+  <div class="kartu">
+    <h1>Pompa Balon</h1>
+    <p class="sub">Setiap gerakan yang selesai memompa balon. 10 repetisi = balon meletus dengan konfeti!</p>
+    <h2>Pilih gerakan</h2>
+    <div class="pilihan" role="radiogroup">
+      <label><input type="radio" name="gerak" value="tangan" checked>
+        <span>🙌 <b>Angkat tangan</b><small>Ringan, bisa sambil duduk. Bahu sampai siku terlihat.</small></span></label>
+      <label><input type="radio" name="gerak" value="squat">
+        <span>🦵 <b>Squat</b><small>Jongkok-berdiri. Pinggul sampai pergelangan kaki harus terlihat.</small></span></label>
+      <label><input type="radio" name="gerak" value="curl">
+        <span>💪 <b>Bicep curl</b><small>Tekuk siku seperti mengangkat botol minum.</small></span></label>
+    </div>
+    <div class="tumpuk">
+      <button class="btn" id="btnKamera">📷 Mulai dengan kamera</button>
+      <button class="btn sekunder" id="btnSimulasi">👆 Coba tanpa kamera (ketuk = 1 repetisi)</button>
+      <div class="baris">
+        <button class="btn toska" id="btnTutorial">📖 Tutorial</button>
+        <a class="btn sekunder" href="index.html">← Beranda</a>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="catatan" style="text-align:center">Dengan bermain, kamu menyetujui <a href="eula.html" target="_blank" rel="noopener">Perjanjian Lisensi &amp; Privasi</a>. Kamera diproses di perangkatmu, tidak diunggah.</p>
+    <details class="lanjutan">
+      <summary>Opsi lanjutan</summary>
+      <div class="tumpuk">
+        <label class="toggle">Suara <input type="checkbox" id="optSuara" checked></label>
+        <label class="btn sekunder">🎞️ Pakai file video sebagai pemain
+          <input type="file" accept="video/*" id="fileVideo" hidden></label>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="panel" id="pJeda" hidden>
+  <div class="kartu tumpuk">
+    <h2 style="text-align:center;font-size:2rem;color:var(--kuning)">Jeda</h2>
+    <button class="btn" id="btnLanjut">▶ Lanjut</button>
+    <button class="btn toska" id="btnSelesai">🏁 Selesai &amp; lihat hasil</button>
+    <button class="btn sekunder" id="btnTutorialJ">📖 Tutorial</button>
+    <button class="btn pink" id="btnKeluarJ">Ganti gerakan / menu</button>
+  </div>
+</section>
+
+<section class="panel" id="pHasil" hidden>
+  <div class="kartu">
+    <h2 style="text-align:center">Kerja bagus! 💪</h2>
+    <p class="skor-besar" id="hRep">0</p>
+    <p style="text-align:center;margin:0" id="hNama">repetisi</p>
+    <div class="statistik">
+      <div><b id="hBalon">0</b>balon meletus</div>
+      <div><b id="hWaktu">0:00</b>waktu bergerak</div>
+    </div>
+    <div class="tumpuk">
+      <button class="btn" id="btnLagi">↺ Main lagi</button>
+      <div class="baris">
+        <button class="btn sekunder" id="btnSimpan">💾 Simpan gambar</button>
+        <button class="btn pink" id="btnKeluarH">Menu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/balon.js"></script>
+</body>
+</html>

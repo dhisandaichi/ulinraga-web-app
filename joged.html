@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160c30">
+  <title>Joged Ceria · Exergame Web</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .logo { font-size: clamp(3rem, 15vw, 4.6rem); font-weight: 900; line-height: .9; text-align: center; margin: 0 0 6px;
+      text-shadow: 5px 6px 0 #2b1650; }
+    .logo span:first-child { color: var(--kuning); display: block; transform: rotate(-3deg); }
+    .logo span:last-child { color: var(--toska); display: block; transform: rotate(2deg); }
+    .lvl { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 2px 10px; padding: 14px 18px; }
+    .lvl small { grid-column: 1; font-weight: 500; font-size: .85rem; opacity: .85; }
+    .lvl .bintang { grid-row: 1 / span 2; grid-column: 2; font-size: 1.2rem; letter-spacing: 2px; }
+    .hasil-bintang { color: var(--kuning); font-size: 3rem; text-align: center; letter-spacing: 8px; min-height: 1.3em; }
+    .hasil-bintang span { opacity: .25; transition: opacity .3s, transform .3s; display: inline-block; }
+    .hasil-bintang span.nyala { opacity: 1; transform: scale(1.2); }
+    .penilaian { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 12px 0 16px; }
+    .penilaian div { background: #ffffff12; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: space-between; font-weight: 700; }
+    #pJudul .kartu { background: linear-gradient(180deg, #2c1656d9, #1a0d36e6); }
+    #pJudul { background: #0d062060; align-items: flex-end; }
+    @media (min-width: 900px) and (orientation: landscape) { #pJudul { justify-content: flex-end; align-items: center; padding-right: 5vw; } }
+  </style>
+</head>
+<body class="game">
+<canvas id="kanvas" aria-label="Panggung Joged Ceria"></canvas>
+<div class="hud-tombol">
+  <button class="btn-ikon" id="btnJeda" aria-label="Jeda" hidden>⏸</button>
+  <button class="btn-ikon" id="btnLayar" aria-label="Layar penuh">⛶</button>
+</div>
+
+<section class="panel" id="pJudul">
+  <div class="kartu">
+    <p class="logo"><span>JOGED</span><span>CERIA</span></p>
+    <p class="sub" style="text-align:center">exergame tari · tiru pose tepat di ketukan</p>
+    <div class="tumpuk">
+      <button class="btn" id="btnBaru">▶ Main Baru</button>
+      <button class="btn toska" id="btnLanjutkan">⏩ Lanjutkan</button>
+      <div class="baris">
+        <button class="btn pink" id="btnPilihLevel">🎵 Pilih Level</button>
+        <button class="btn toska" id="btnTutorial">📖 Cara Main</button>
+      </div>
+      <div class="baris">
+        <button class="btn sekunder" id="btnOpsi">⚙️ Opsi</button>
+        <a class="btn sekunder" href="index.html">← Beranda</a>
+      </div>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="catatan" id="totalJoged" style="text-align:center"></p>
+    <p class="catatan" style="text-align:center">Dengan bermain, kamu menyetujui <a href="eula.html" target="_blank" rel="noopener">Perjanjian Lisensi &amp; Privasi</a>. Kamera diproses di perangkatmu, tidak diunggah.</p>
+  </div>
+</section>
+
+<section class="panel" id="pLevel" hidden>
+  <div class="kartu tumpuk">
+    <h2 style="text-align:center;font-size:2rem;color:var(--kuning)">Pilih Level</h2>
+    <div class="tumpuk" id="daftarLevel"></div>
+    <button class="btn sekunder" data-ke="pJudul">← Kembali</button>
+  </div>
+</section>
+
+<section class="panel" id="pOpsi" hidden>
+  <div class="kartu">
+    <h2 style="text-align:center;font-size:2rem;color:var(--kuning)">Opsi</h2>
+    <label class="toggle">🎵 Musik <input type="checkbox" id="optMusik"></label>
+    <label class="toggle"><span>🎯 Kesulitan<br><small class="catatan">Santai = penilaian longgar · Pro = ketat</small></span>
+      <select id="optKesulitan"><option>Santai</option><option>Normal</option><option>Pro</option></select></label>
+    <label class="toggle"><span>🎮 Input<br><small class="catatan">Demo = penari virtual bermain sendiri</small></span>
+      <select id="optInput"><option>Kamera</option><option>Demo otomatis</option></select></label>
+    <label class="toggle">📷 Tampilkan kamera kecil <input type="checkbox" id="optKameraKecil"></label>
+    <div class="tumpuk" style="margin-top:12px">
+      <label class="btn sekunder">🎞️ Pakai file video sebagai pemain
+        <input type="file" accept="video/*" id="fileVideo" hidden></label>
+      <button class="btn pink" id="btnReset">🗑️ Reset simpanan</button>
+      <button class="btn" data-ke="pJudul">✓ Selesai</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="pJeda" hidden>
+  <div class="kartu tumpuk">
+    <h2 style="text-align:center;font-size:2rem;color:var(--kuning)">Jeda</h2>
+    <button class="btn" id="btnLanjutMain">▶ Lanjut</button>
+    <button class="btn toska" id="btnUlangiJ">↺ Ulangi lagu</button>
+    <button class="btn sekunder" id="btnTutorialJ">📖 Cara Main</button>
+    <button class="btn pink" id="btnMenuJ">Menu utama</button>
+  </div>
+</section>
+
+<section class="panel" id="pHasil" hidden>
+  <div class="kartu">
+    <h2 style="text-align:center;font-size:1.8rem;color:var(--kuning);margin:0">Lagu selesai!</h2>
+    <p style="text-align:center;margin:0" id="hLevel"></p>
+    <div class="hasil-bintang" id="hBintang"><span>★</span><span>★</span><span>★</span></div>
+    <p class="skor-besar" id="hSkor">0</p>
+    <p style="text-align:center;color:var(--pink);font-weight:800;margin:0" id="hRekor" hidden>REKOR BARU!</p>
+    <div class="penilaian" id="hPenilaian"></div>
+    <div class="tumpuk">
+      <button class="btn" id="btnBerikut">⏭ Level berikutnya</button>
+      <div class="baris">
+        <button class="btn toska" id="btnUlangi">↺ Ulangi</button>
+        <button class="btn sekunder" id="btnSimpan">💾 Simpan gambar</button>
+      </div>
+      <button class="btn pink" id="btnMenuH">Menu utama</button>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/joged.js"></script>
+</body>
+</html>

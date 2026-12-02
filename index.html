@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160c30">
+  <meta name="description" content="Exergame di browser: bergerak sambil main, pakai kamera HP atau laptop. Deteksi pose MediaPipe berjalan di perangkatmu, tanpa GPU.">
+  <title>Exergame Web · Bergerak Sambil Main</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="vendor/mediapipe/vision_bundle.mjs">
+</head>
+<body>
+<main class="beranda">
+  <header>
+    <h1>Bergerak<br>Sambil Main</h1>
+    <p>Tiga exergame yang dimainkan dengan seluruh badan. Cukup kamera HP atau laptop:
+      deteksi pose berjalan langsung di perangkatmu, tanpa GPU, tanpa install.</p>
+    <div class="lencana"><span>📱 HP &amp; laptop</span><span>🧠 MediaPipe Pose</span><span>🔒 video tidak dikirim</span></div>
+    <p style="margin-top:16px"><button class="btn toska kecil" id="btnPanduan">📖 Panduan singkat (1 menit)</button></p>
+  </header>
+
+  <section class="daftar-game" aria-label="Pilih game">
+    <a class="kartu-game" href="joged.html">
+      <div class="emoji">💃</div>
+      <div>
+        <h2>Joged Ceria</h2>
+        <p>Tiru pose di kartu tepat saat ketukan musik. 3 level, rekor tersimpan.</p>
+        <div class="tag"><span>tari</span><span>bisa sambil duduk (level 1)</span><span>3–4 menit</span></div>
+      </div>
+    </a>
+    <a class="kartu-game" href="tangkap.html">
+      <div class="emoji">🥮</div>
+      <div>
+        <h2>Tangkap Bakpia</h2>
+        <p>Tangkap kue yang jatuh dengan kedua tangan. Hindari cabai!</p>
+        <div class="tag"><span>lengan</span><span>refleks</span><span>60 detik</span></div>
+      </div>
+    </a>
+    <a class="kartu-game" href="balon.html">
+      <div class="emoji">🎈</div>
+      <div>
+        <h2>Pompa Balon</h2>
+        <p>Setiap repetisi memompa balon. 10 repetisi, DOR!</p>
+        <div class="tag"><span>angkat tangan</span><span>squat</span><span>curl</span></div>
+      </div>
+    </a>
+  </section>
+
+  <div class="kolom-2">
+    <section class="kotak-info">
+      <h3>✅ Sebelum main</h3>
+      <ol>
+        <li><b>Sandarkan HP/laptop</b> setinggi dada, layar menghadap kamu. HP boleh tegak atau miring.</li>
+        <li><b>Mundur ± 2 meter</b> sampai kepala sampai pinggul terlihat (untuk squat: sampai lutut).</li>
+        <li><b>Ruangan terang</b>, cahaya dari depan, bukan dari belakang badan.</li>
+        <li><b>Beri ruang</b> untuk merentangkan tangan. Jauhkan dari benda pecah.</li>
+        <li>Izinkan akses kamera saat browser bertanya.</li>
+      </ol>
+    </section>
+    <section class="kotak-info cek-kamera">
+      <h3>📷 Cek kamera &amp; posisi</h3>
+      <p class="catatan" style="margin:0">Uji dulu: apakah badanmu terdeteksi dengan baik?</p>
+      <div id="areaCek" hidden style="position:relative">
+        <video id="videoCek" playsinline muted></video>
+        <canvas id="kanvasCek" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+      </div>
+      <ul id="hasilCek" hidden style="list-style:none;padding:0;margin:0"></ul>
+      <button class="btn" id="btnCek">Nyalakan kamera untuk cek</button>
+      <div class="status" id="statusCek" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="kotak-info">
+    <h3>🔒 Privasi</h3>
+    <p style="margin:0">Gambar kamera diproses <b>di browser kamu sendiri</b> dan tidak diunggah ke server mana pun.
+      Pustaka MediaPipe dari Google bisa mengirim statistik pemakaian anonim (bukan gambar) ke Google.
+      Rekor skor disimpan di perangkat ini saja. <a href="eula.html">Baca Perjanjian Lisensi &amp; Privasi lengkap</a>.</p>
+  </section>
+
+  <details class="kotak-info lanjutan">
+    <summary>Masalah umum</summary>
+    <ul>
+      <li><b>Kamera tidak menyala:</b> tutup aplikasi lain yang memakai kamera (Zoom/Meet), lalu muat ulang halaman. Kalau izin pernah ditolak, ketuk ikon gembok di bilah alamat → izinkan Kamera.</li>
+      <li><b>Badan tidak terdeteksi:</b> mundur lagi, pastikan bahu dan pinggul terlihat, nyalakan lampu.</li>
+      <li><b>Terasa lambat di HP lama:</b> tutup tab lain dan pakai mode hemat daya mati. Deteksi berjalan di CPU, 10–15 FPS masih nyaman dimainkan.</li>
+      <li><b>Tidak ada suara:</b> matikan mode senyap HP dan naikkan volume media.</li>
+      <li><b>Tanpa kamera?</b> Tiap game punya mode tanpa kamera (sentuh layar, tombol simulasi, atau penari otomatis) dan bisa memakai file video.</li>
+    </ul>
+  </details>
+
+  <footer>
+    Dibuat dengan Python → JavaScript: MediaPipe Tasks (WASM, CPU) + Canvas 2D + Web Audio.<br>
+    Kode sumber versi Python ada di folder <code>kode/</code>.<br>
+    <a href="eula.html">Perjanjian Lisensi &amp; Privasi</a>
+  </footer>
+</main>
+
+<script type="module">
+  import { InputPose, gambarKerangka } from "./js/kamera.js";
+  import { Tutorial, SVG_POSISI, $, pastikanSetuju } from "./js/ui.js";
+
+  const panduan = new Tutorial("beranda", "Panduan singkat", [
+    { ikon: "👋", judul: "Selamat datang!",
+      teks: "Ini <b>exergame</b>: game yang dimainkan dengan menggerakkan badan. Kamera membaca 33 titik tubuhmu, lalu game merespons gerakanmu." },
+    { ikon: SVG_POSISI, judul: "Atur posisi",
+      teks: "Sandarkan HP/laptop setinggi dada, lalu mundur sekitar <b>2 meter</b>. Kepala sampai pinggul harus terlihat di layar." },
+    { ikon: "💡", judul: "Cahaya cukup",
+      teks: "Ruangan terang dan cahaya dari depan membuat deteksi jauh lebih akurat. Hindari jendela terang di belakang badan." },
+    { ikon: "🖐️", judul: "Pilih menu tanpa menyentuh",
+      teks: "Saat berdiri jauh, <b>arahkan tangan ke tombol dan tahan ± 1 detik</b>. Lingkaran akan terisi, lalu tombol terpilih. Menyentuh layar juga bisa." },
+    { ikon: "🎮", judul: "Pilih game",
+      teks: "Mulai dari <b>Joged Ceria level 1</b> (bisa sambil duduk). Setiap game punya tutorialnya sendiri: ketuk tombol <b>Tutorial</b> kapan saja." },
+  ]);
+  $("#btnPanduan").onclick = () => panduan.buka();
+  panduan.bukaKalauBaru();
+
+  // ---- cek kamera: tampilkan kerangka dan daftar bagian tubuh yang terlihat
+  const inp = new InputPose();
+  inp.video = $("#videoCek");
+  const kanvas = $("#kanvasCek"), ctx = kanvas.getContext("2d");
+  const status = (t) => { $("#statusCek").textContent = t; };
+  const BAGIAN = [["Kepala", [0]], ["Bahu", [11, 12]], ["Tangan", [15, 16]], ["Pinggul", [23, 24]], ["Lutut", [25, 26]]];
+  let jalan = false;
+  $("#btnCek").onclick = async () => {
+    if (jalan) { inp.berhenti(); jalan = false; $("#areaCek").hidden = $("#hasilCek").hidden = true;
+      $("#btnCek").textContent = "Nyalakan kamera untuk cek"; status(""); return; }
+    if (!(await pastikanSetuju())) return;
+    $("#btnCek").disabled = true;
+    try {
+      await inp.mulai(undefined, status);
+      jalan = true;
+      $("#areaCek").hidden = $("#hasilCek").hidden = false;
+      $("#btnCek").textContent = "Matikan kamera";
+      requestAnimationFrame(gambar);
+    } catch { $("#statusCek").classList.add("error"); }
+    $("#btnCek").disabled = false;
+  };
+  function gambar() {
+    if (!jalan) return;
+    if (inp.update()) {
+      kanvas.width = kanvas.clientWidth; kanvas.height = kanvas.clientHeight;
+      const t = inp.titik;
+      ctx.clearRect(0, 0, kanvas.width, kanvas.height);
+      // video ditampilkan dengan object-fit: cover, jadi pakai crop yang sama dengan kePiksel
+      gambarKerangka(ctx, inp, t, 0, 0, kanvas.width, kanvas.height, "#3ce6d2", "#ffc428", 4);
+      $("#hasilCek").innerHTML = BAGIAN.map(([n, idx]) => {
+        const ok = t && idx.every((i) => t[i].visibility > 0.5);
+        return `<li>${ok ? "✅" : "⬜"} ${n} ${ok ? "terlihat" : "belum terlihat"}</li>`;
+      }).join("");
+      status(t ? `Deteksi ${Math.round(inp.msDeteksi)} ms per frame di CPU` : "Belum ada orang terdeteksi: mundur sedikit");
+    }
+    requestAnimationFrame(gambar);
+  }
+</script>
+</body>
+</html>
